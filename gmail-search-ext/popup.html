@@ -244,39 +244,6 @@
   }
   .btn-secondary:hover { border-color: var(--muted); }
 
-  /* ── NL PANEL ── */
-  #nlPanel { padding: 12px 16px 14px; }
-  #nlInput {
-    width: 100%; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; color: var(--text); padding: 9px 11px; font-size: 12px;
-    font-family: 'DM Sans', sans-serif; outline: none; resize: none; height: 68px;
-    transition: border-color 0.15s; line-height: 1.5;
-  }
-  #nlInput:focus { border-color: var(--purple); }
-  #nlInput::placeholder { color: var(--muted); }
-  .nl-examples { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-  .nl-example {
-    background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
-    padding: 6px 10px; font-size: 10px; font-family: 'DM Mono', monospace;
-    color: var(--muted); cursor: pointer; transition: all 0.15s;
-  }
-  .nl-example:hover { border-color: var(--purple); color: var(--text); }
-  .nl-example em { color: var(--purple); font-style: normal; }
-  #nlTranslate {
-    margin-top: 9px; width: 100%; background: var(--purple); color: #fff;
-    border: none; border-radius: 8px; padding: 9px; font-weight: 600; font-size: 12px;
-    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.15s;
-  }
-  #nlTranslate:hover { opacity: 0.85; }
-  #nlTranslate:disabled { opacity: 0.5; cursor: not-allowed; }
-  .nl-result {
-    margin-top: 9px; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 11px; display: none; word-break: break-all;
-  }
-  .nl-result.show { display: block; }
-  .nl-result .nl-label { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 5px; display: block; }
-  #nlQueryText { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); line-height: 1.5; }
-  .nl-actions { margin-top: 7px; display: flex; gap: 6px; }
 
   /* ── TEMPLATES PANEL ── */
   #templatesPanel { padding: 12px 16px 14px; }
@@ -416,7 +383,6 @@
   <button class="tab active" data-tab="builderPanel">⚙ Builder</button>
   <button class="tab" data-tab="templatesPanel">⚡ Templates</button>
   <button class="tab" data-tab="analyzerPanel">🔬 Analyzer</button>
-  <button class="tab" data-tab="nlPanel">✦ AI</button>
   <button class="tab" data-tab="historyPanel">⏱ History</button>
   <button class="tab" data-tab="savedPanel">☆ Saved</button>
 </div>
@@ -550,28 +516,6 @@
   </div>
 </div>
 
-<!-- ══════ AI PANEL ══════ -->
-<div id="nlPanel" class="panel">
-  <div style="padding:12px 16px 14px;">
-    <div class="section-label">Describe what you're looking for</div>
-    <textarea id="nlInput" placeholder="e.g. unread emails from my boss about the Q3 budget with a PDF, from last month"></textarea>
-    <div class="nl-examples">
-      <div class="nl-example" data-ex="invoices from last quarter with a PDF attachment">📄 <em>invoices from last quarter with a PDF attachment</em></div>
-      <div class="nl-example" data-ex="unread emails from Amazon or eBay about my orders">📦 <em>unread emails from Amazon or eBay about my orders</em></div>
-      <div class="nl-example" data-ex="starred emails older than 1 year in my inbox">⏳ <em>starred emails older than 1 year in my inbox</em></div>
-      <div class="nl-example" data-ex="emails with spreadsheet attachments I sent last week">📊 <em>emails with spreadsheet attachments I sent last week</em></div>
-    </div>
-    <button id="nlTranslate">✦ Translate to Gmail Query</button>
-    <div class="nl-result" id="nlResult">
-      <span class="nl-label">TRANSLATED QUERY</span>
-      <div id="nlQueryText"></div>
-      <div class="nl-actions">
-        <button class="btn-secondary" id="nlCopy" style="font-size:10px;padding:6px 10px;">⎘ Copy</button>
-        <button class="btn-primary" id="nlRun" style="flex:1;padding:7px 10px;font-size:11px;">Search Gmail →</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ══════ HISTORY PANEL ══════ -->
 <div id="historyPanel" class="panel">
