@@ -10,7 +10,7 @@ A Chrome extension that replaces Gmail's basic search bar with a powerful query 
 - **Inbox Analyzer** — One-click diagnostic searches for common inbox problems (storage hogs, unread newsletters, old drafts, etc.)
 - **Search History** — Last 30 searches, persisted locally
 - **Saved Searches** — Save and name up to 20 custom queries
-- **NL → Query** — Describe what you want in plain English; translates to Gmail syntax (uses local rule engine; optional AI upgrade)
+- **NL → Query** — Describe what you want in plain English; translates to Gmail search syntax using a built-in rule engine
 - **Quick Overlay** — `Ctrl+Shift+F` / `Cmd+Shift+F` on any Gmail tab for instant search without opening the popup
 - **Dark / Light theme** — Persisted across sessions
 
@@ -68,7 +68,7 @@ gmail-supersearch/
 
 ## Privacy
 
-This extension does **not** read, transmit, or store any email content. All data (saved searches, history, theme preference) is stored locally using `chrome.storage.local`. No external requests are made unless you use the AI translation feature with your own API key.
+This extension does **not** read, transmit, or store any email content. All data (saved searches, history, theme preference) is stored locally using `chrome.storage.local`. No external requests are ever made.
 
 ## License
 
