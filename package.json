@@ -1,0 +1,18 @@
+{
+  "name": "gmail-supersearch",
+  "version": "3.0.0",
+  "description": "A powerful search interface for Gmail — Chrome extension",
+  "private": true,
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write \"src/**/*.{js,css,html}\""
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "@crxjs/vite-plugin": "^2.0.0-beta.28",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0"
+  }
+}

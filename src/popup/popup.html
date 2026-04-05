@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail SuperSearch</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">S²</div>
+  <h1>Gmail SuperSearch</h1>
+  <div class="header-right">
+    <span class="version">v3.0</span>
+    <div class="theme-toggle" id="themeToggle" title="Toggle light/dark">
+      <span class="theme-icon"></span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" data-tab="builderPanel">⚙ Builder</button>
+  <button class="tab" data-tab="templatesPanel">⚡ Templates</button>
+  <button class="tab" data-tab="analyzerPanel">🔬 Analyzer</button>
+  <button class="tab" data-tab="historyPanel">⏱ History</button>
+  <button class="tab" data-tab="savedPanel">☆ Saved</button>
+</div>
+
+<!-- ══════ BUILDER PANEL ══════ -->
+<div id="builderPanel" class="panel active">
+  <div class="search-area">
+    <div class="search-row">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="mainSearch" placeholder="keywords, phrases…" />
+      <button class="search-go" id="quickSearch">↵</button>
+    </div>
+    <div class="search-modes">
+      <label class="mode-pill"><input type="checkbox" id="exactMatch" /> ❝ exact match</label>
+      <label class="mode-pill"><input type="checkbox" id="searchAll" /> ⊕ all mail</label>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="section-label">Filters</div>
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>FROM</label>
+        <input type="text" id="fromField" placeholder="sender@email.com" />
+      </div>
+      <div class="filter-group">
+        <label>TO</label>
+        <input type="text" id="toField" placeholder="recipient@email.com" />
+      </div>
+      <div class="filter-group">
+        <label>SUBJECT</label>
+        <input type="text" id="subjectField" placeholder="email subject" />
+      </div>
+      <div class="filter-group">
+        <label>CC</label>
+        <input type="text" id="ccField" placeholder="cc'd address" />
+      </div>
+      <div class="filter-group">
+        <label>DATE RANGE</label>
+        <select id="dateRange">
+          <option value="">Any time</option>
+          <option value="newer_than:1d">Last 24 hours</option>
+          <option value="newer_than:7d">Last 7 days</option>
+          <option value="newer_than:1m">Last month</option>
+          <option value="newer_than:3m">Last 3 months</option>
+          <option value="newer_than:6m">Last 6 months</option>
+          <option value="newer_than:1y">Last year</option>
+          <option value="older_than:1y">Older than 1 year</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>SIZE</label>
+        <select id="sizeFilter">
+          <option value="">Any size</option>
+          <option value="larger:1M">Larger than 1MB</option>
+          <option value="larger:5M">Larger than 5MB</option>
+          <option value="larger:10M">Larger than 10MB</option>
+          <option value="smaller:100K">Smaller than 100KB</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="label-search">
+    <div class="section-label">Search Within Label</div>
+    <div class="label-presets">
+      <button class="label-preset" data-label="inbox">inbox</button>
+      <button class="label-preset" data-label="sent">sent</button>
+      <button class="label-preset" data-label="drafts">drafts</button>
+      <button class="label-preset" data-label="starred">starred</button>
+      <button class="label-preset" data-label="important">important</button>
+      <button class="label-preset" data-label="chats">chats</button>
+      <input type="text" id="customLabel" placeholder="custom label…" />
+    </div>
+  </div>
+
+  <div class="exclude-section">
+    <div class="section-label">Exclude Terms</div>
+    <input type="text" id="excludeField" placeholder="newsletter, unsubscribe, noreply  (comma-separated)" />
+    <div class="hint">Each term becomes -word in your query</div>
+  </div>
+
+  <div class="attach-section">
+    <div class="section-label">Attachment Type</div>
+    <div class="attach-grid">
+      <label class="attach-chip"><input type="checkbox" value="pdf" />📄 PDF</label>
+      <label class="attach-chip"><input type="checkbox" value="doc" />📝 Word</label>
+      <label class="attach-chip"><input type="checkbox" value="xls" />📊 Excel</label>
+      <label class="attach-chip"><input type="checkbox" value="ppt" />📋 PPT</label>
+      <label class="attach-chip"><input type="checkbox" value="zip" />🗜 ZIP</label>
+      <label class="attach-chip"><input type="checkbox" value="mp4" />🎬 Video</label>
+      <label class="attach-chip"><input type="checkbox" value="jpg" />🖼 Image</label>
+      <label class="attach-chip"><input type="checkbox" value="csv" />🗃 CSV</label>
+    </div>
+  </div>
+
+  <div class="sort-section">
+    <div class="section-label">Quick Filters</div>
+    <div class="sort-row">
+      <button class="sort-btn" data-sort="newer_than:7d">📅 Last 7d</button>
+      <button class="sort-btn" data-sort="newer_than:1m">🗓 Last month</button>
+      <button class="sort-btn" data-sort="older_than:1y">🕰 Older 1y</button>
+      <button class="sort-btn" data-sort="larger:5M">📦 Over 5MB</button>
+    </div>
+  </div>
+
+  <div class="toggles">
+    <label class="toggle-chip"><input type="checkbox" id="hasAttachment" /><span class="chip-dot"></span>has:attachment</label>
+    <label class="toggle-chip"><input type="checkbox" id="isUnread" /><span class="chip-dot"></span>is:unread</label>
+    <label class="toggle-chip"><input type="checkbox" id="isStarred" /><span class="chip-dot"></span>is:starred</label>
+    <label class="toggle-chip"><input type="checkbox" id="isImportant" /><span class="chip-dot"></span>is:important</label>
+    <label class="toggle-chip"><input type="checkbox" id="inSpam" /><span class="chip-dot"></span>in:spam</label>
+    <label class="toggle-chip"><input type="checkbox" id="inTrash" /><span class="chip-dot"></span>in:trash</label>
+    <label class="toggle-chip"><input type="checkbox" id="hasDrive" /><span class="chip-dot"></span>has:drive</label>
+    <label class="toggle-chip"><input type="checkbox" id="hasMeet" /><span class="chip-dot"></span>has:meet</label>
+  </div>
+
+  <div class="preview">
+    <div class="section-label">Query Preview</div>
+    <div id="queryPreview">—</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-secondary" id="saveSearch">☆ Save</button>
+    <button class="btn-secondary" id="copyQuery">⎘ Copy</button>
+    <button class="btn-primary" id="runSearch">Search Gmail →</button>
+  </div>
+  <div class="save-row" id="saveRow" style="display:none;">
+    <input type="text" id="saveNameInput" placeholder="Name this search…" />
+    <button class="btn-primary" id="saveConfirm">Save</button>
+    <button class="btn-secondary" id="saveCancel">✕</button>
+  </div>
+</div>
+
+<!-- ══════ TEMPLATES PANEL ══════ -->
+<div id="templatesPanel" class="panel">
+  <div id="templatesList" style="padding:10px 16px 14px;"></div>
+</div>
+
+<!-- ══════ INBOX ANALYZER ══════ -->
+<div id="analyzerPanel" class="panel">
+  <p class="analyzer-intro">
+    The Analyzer generates smart searches based on common inbox patterns — newsletters, large files, old unread threads, and more. Click any insight to run that search in Gmail.
+  </p>
+  <button id="runAnalyzer">🔬 Analyze My Inbox</button>
+  <div class="analyzer-results" id="analyzerResults"></div>
+  <div class="analyzer-disclaimer" id="analyzerDisclaimer" style="display:none;">
+    ℹ️ Insights are pre-built searches based on common patterns.<br>No email content is read by this extension.
+  </div>
+</div>
+
+
+<!-- ══════ HISTORY PANEL ══════ -->
+<div id="historyPanel" class="panel">
+  <div style="padding:10px 16px 14px;">
+    <div class="section-label">Recent Searches</div>
+    <div class="history-list" id="historyList"><div class="empty-msg">No search history yet</div></div>
+    <button class="history-clear" id="clearHistory">✕ Clear all history</button>
+  </div>
+</div>
+
+<!-- ══════ SAVED PANEL ══════ -->
+<div id="savedPanel" class="panel">
+  <div style="padding:10px 16px 14px;">
+    <div class="section-label">Saved Searches</div>
+    <div class="saved-list" id="savedList"><div class="empty-msg">No saved searches yet</div></div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
